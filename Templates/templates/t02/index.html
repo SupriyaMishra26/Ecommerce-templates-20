@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR MAISON</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .hero-luxury{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center;padding:4rem 2rem;background:#0d0d0d;overflow:hidden}
+    .hero-luxury::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%, rgba(201,168,76,.06) 0%, transparent 70%)}
+    .luxury-line{width:60px;height:1px;background:var(--color-primary);margin:0 auto 2.5rem}
+    .hero-luxury .eyebrow{color:var(--color-primary);letter-spacing:.4em;font-size:.68rem;text-transform:uppercase;font-family:var(--font-sans);margin-bottom:1.5rem}
+    .hero-luxury h1{font-size:clamp(3.5rem,8vw,7rem);color:var(--color-heading);line-height:1;margin-bottom:.5rem;font-style:italic}
+    .hero-luxury .sub{font-size:clamp(1.4rem,3vw,2.5rem);color:var(--color-primary);font-family:var(--font-sans);font-weight:300;letter-spacing:.15em;text-transform:uppercase;margin-bottom:3rem}
+    .hero-luxury p{color:#666;max-width:420px;margin:0 auto 3rem;line-height:1.8;font-size:.9rem;font-family:var(--font-sans)}
+    .hero-showcase{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1a1a1a;margin-top:4px}
+    .hero-showcase-item{position:relative;overflow:hidden;aspect-ratio:3/4}
+    .hero-showcase-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+    .hero-showcase-item:hover img{transform:scale(1.05)}
+    .showcase-overlay{position:absolute;bottom:0;left:0;right:0;padding:2rem;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)}
+    .showcase-label{color:var(--color-primary);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-family:var(--font-sans);margin-bottom:.4rem}
+    .showcase-title{color:#fff;font-family:var(--font-display);font-size:1.5rem;font-style:italic}
+    @media(max-width:640px){.hero-showcase{grid-template-columns:1fr}.hero-luxury h1{font-size:3rem}}
+  </style>
+</head>
+<body>
+<div id="announce-bar"></div>
+<nav id="navbar"></nav>
+<main>
+  <section class="hero-luxury">
+    <div class="luxury-line"></div>
+    <div class="eyebrow">Collection 2026</div>
+    <h1>The Art of</h1>
+    <div class="sub">Luxury Dressing</div>
+    <p>Every piece in our collection is a statement. Crafted for those who understand that true luxury lives in the details.</p>
+    <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap">
+      <a href="shop.html" class="btn btn-primary btn-lg">Discover the Collection</a>
+      <a href="collections.html" class="btn btn-ghost btn-lg" style="color:var(--color-primary);border-color:#333">Browse All</a>
+    </div>
+    <div class="luxury-line" style="margin-top:3rem"></div>
+  </section>
+  <div class="hero-showcase">
+    <a href="shop.html?category=women" class="hero-showcase-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700&h=900&fit=crop&q=80" alt="Women"><div class="showcase-overlay"><div class="showcase-label">The Edit</div><div class="showcase-title">Women's Collection</div></div></a>
+    <a href="shop.html?category=men" class="hero-showcase-item"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700&h=900&fit=crop&q=80" alt="Men"><div class="showcase-overlay"><div class="showcase-label">The Edit</div><div class="showcase-title">Men's Collection</div></div></a>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><div><div class="eyebrow" style="color:var(--color-primary)">Handpicked</div><h2>Featured Pieces</h2></div><a href="shop.html" class="btn btn-ghost" style="color:var(--color-primary)">View All →</a></div>
+      <div class="grid grid-4" id="featured-grid"></div>
+    </div>
+  </section>
+  <section style="background:#080808;padding:5rem 0;text-align:center">
+    <div class="container" style="max-width:500px">
+      <div class="luxury-line"></div>
+      <h2 style="margin:1.5rem 0 .75rem;font-style:italic">Private Access</h2>
+      <p style="color:#555;margin-bottom:2rem;font-size:.88rem;font-family:var(--font-sans)">Join our inner circle for early access to new collections and exclusive events.</p>
+      <form class="newsletter-form" onsubmit="this.innerHTML='<p style=color:var(--color-primary)>Thank you. Welcome to the circle.</p>';return false">
+        <input type="email" placeholder="Your email" required style="background:#111;border-color:#2a2a2a;color:#ccc">
+        <button type="submit" class="btn btn-primary">Join</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/config.js"></script>
+<script>
+document.title = CFG.brand; initAnnounceBar(CFG.announce); initNavbar(CFG); initFooter(CFG);
+renderProductGrid(getFeatured(8), document.getElementById("featured-grid"));
+</script>
+</body>
+</html>

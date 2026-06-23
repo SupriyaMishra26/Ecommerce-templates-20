@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="announce-bar"></div><nav id="navbar"></nav>
+<main>
+  <header class="page-header"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span>My Orders</span></nav><h1>My Orders</h1></div></header>
+  <section class="section-sm"><div class="container" style="max-width:860px">
+    <div id="orders-empty" class="empty-state hidden">
+      <div class="empty-icon">📦</div><h3>No orders yet</h3>
+      <p>When you place an order, it'll appear here.</p>
+      <a href="shop.html" class="btn btn-primary btn-lg">Start Shopping</a>
+    </div>
+    <div id="orders-list"></div>
+  </div></section>
+</main>
+<footer id="footer"></footer><div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/config.js"></script>
+<script>
+document.title = "My Orders — " + CFG.brand;
+initAnnounceBar(CFG.announce); initNavbar(CFG); initFooter(CFG);
+var orders = JSON.parse(localStorage.getItem("ec_orders")||"[]");
+if(!orders.length){ document.getElementById("orders-empty").classList.remove("hidden"); }
+else {
+  var SC = { Processing:"status-processing", Shipped:"status-shipped", Delivered:"status-delivered", Cancelled:"status-cancelled" };
+  document.getElementById("orders-list").innerHTML = orders.map(function(o){
+    return '<div class="order-card"><div class="order-card-head"><div><div class="order-id">Order '+o.id+'</div><div class="order-date">'+o.date+'</div></div><span class="order-status '+(SC[o.status]||"status-processing")+'">'+o.status+'</span></div><div class="order-card-body">'+(o.items||[]).map(function(item){ return '<div class="order-item"><img src="'+item.image+'" alt="'+item.name+'"><div class="order-item-info"><div class="order-item-name">'+item.name+'</div><div class="order-item-meta">'+(item.size?"Size: "+item.size+" · ":"")+(item.color?"Colour: "+item.color+" · ":"")+'Qty: '+item.qty+'</div><div style="font-weight:600;font-size:.88rem;margin-top:.25rem">'+formatPrice(item.price*item.qty)+'</div></div></div>'; }).join('')+'<div style="display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;border-top:1px solid var(--color-border);margin-top:.5rem"><span style="font-size:.82rem;color:var(--color-muted)">Total: <strong style="color:var(--color-heading)">'+formatPrice(o.total||0)+'</strong></span><a href="shop.html" class="btn btn-ghost btn-sm">Buy Again</a></div></div></div>';
+  }).join("");
+}
+</script>
+</body>
+</html>

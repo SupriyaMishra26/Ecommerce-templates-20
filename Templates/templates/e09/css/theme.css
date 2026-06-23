@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+:root {
+  --font-display: 'Rajdhani', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --fw-display: 300;
+  --brand-tracking: 0.06em;
+  --color-primary: #ff6f00;
+  --color-primary-h: #ff6f00cc;
+  --color-on-primary: #fff;
+  --color-secondary: #ff6f0022;
+  --color-accent: #ff6f00;
+  --color-bg: #0f0f0f;
+  --color-bg-subtle: #111;
+  --color-text: #f0f0f0;
+  --color-heading: #fff;
+  --color-muted: #aaa;
+  --color-border: #2a2a2a;
+  --color-surface: #191919;
+  --color-nav-bg: rgba(15,15,15,.97);
+  --color-footer-bg: #050505;
+  --color-footer-text: #888;
+  --color-footer-heading: #fff;
+  --color-focus-ring: #ff6f0033;
+  --radius-btn: 4px;
+  --radius-card: 4px;
+  --radius-md: 4px;
+  --radius-sm: 4px;
+  --radius-lg: 4px;
+}
+.navbar-brand { letter-spacing: var(--brand-tracking); }

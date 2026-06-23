@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --fw-display: 300;
+  --brand-tracking: 0.12em;
+  --color-primary: #0a0a0a;
+  --color-primary-h: #333;
+  --color-on-primary: #fff;
+  --color-secondary: #1a1a1a;
+  --color-accent: #888;
+  --color-bg: #fff;
+  --color-bg-subtle: #f8f8f8;
+  --color-text: #333;
+  --color-heading: #0a0a0a;
+  --color-muted: #888;
+  --color-border: #e8e8e8;
+  --color-surface: #fff;
+  --color-nav-bg: rgba(255,255,255,.97);
+  --color-footer-bg: #0a0a0a;
+  --color-footer-text: #888;
+  --color-footer-heading: #fff;
+  --radius-btn: 0px;
+  --radius-card: 0px;
+  --radius-md: 0px;
+  --radius-sm: 0px;
+  --radius-lg: 0px;
+}
+.navbar-brand { letter-spacing: .15em; font-size: .85rem; font-weight: 400; font-family: var(--font-sans); text-transform: uppercase; }

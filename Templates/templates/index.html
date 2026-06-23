@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eCommerce HTML Templates — Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',system-ui,sans-serif;background:#070707;color:#f1f1f1;min-height:100vh;line-height:1.5}
+    a{color:inherit}
+    .topbar{background:#111;border-bottom:1px solid #1d1d1d;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+    .topbar-brand{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:#9b9b9b}
+    .topbar-title{font-size:.95rem;font-weight:700;color:#fff;letter-spacing:.03em}
+    .topbar-badge{background:#141414;border:1px solid #252525;color:#a9a9a9;font-size:.72rem;letter-spacing:.11em;padding:.35rem .75rem;border-radius:999px}
+    .hero{text-align:center;padding:5rem 2rem 3rem;background:radial-gradient(circle at top,rgba(255,255,255,.06) 0%,transparent 58%),linear-gradient(180deg,#0d0d0d 0%,#070707 100%);border-bottom:1px solid #181818}
+    .hero h1{font-size:clamp(2.25rem,5vw,3.4rem);font-weight:300;color:#fff;letter-spacing:-.03em;margin-bottom:1rem}
+    .hero h1 strong{font-weight:700}
+    .hero p{color:#b9b9b9;font-size:.95rem;max-width:600px;margin:0 auto 2rem;line-height:1.9}
+    .stats{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+    .stat{text-align:center}
+    .stat-num{font-size:2rem;font-weight:700;color:#fff;display:block}
+    .stat-lbl{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#777;margin-top:.25rem}
+    .search-bar{display:flex;max-width:420px;margin:2rem auto;background:#131313;border:1px solid #262626;border-radius:999px;overflow:hidden;padding:.2rem}
+    .search-bar input{flex:1;background:transparent;border:none;outline:none;padding:.75rem 1.25rem;color:#eee;font-family:inherit;font-size:.9rem}
+    .search-bar input::placeholder{color:#6e6e6e}
+    .search-bar button{background:#f5f5f5;color:#111;border:none;padding:.65rem 1.2rem;border-radius:999px;font-size:.78rem;cursor:pointer;font-family:inherit;font-weight:700;letter-spacing:.05em;transition:background .2s}
+    .search-bar button:hover{background:#e6e6e6}
+    .filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:0 2rem 2rem}
+    .filter-btn{background:#111;border:1px solid #1d1d1d;color:#b7b7b7;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:.55rem 1rem;border-radius:999px;cursor:pointer;transition:.2s;font-family:inherit}
+    .filter-btn:hover{background:#1d1d1d;color:#fff;border-color:#2e2e2e}
+    .filter-btn.active{background:#fff;color:#111;border-color:#fff}
+    .count-bar{text-align:center;color:#9a9a9a;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.85rem 2rem;margin-bottom:0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem;padding:0 2rem 4rem;max-width:1700px;margin:0 auto}
+    .card{background:#111111;display:flex;flex-direction:column;overflow:hidden;border:1px solid #1f1f1f;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);transition:transform .22s,box-shadow .22s,background .22s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.4);background:#151515}
+    .card-preview{position:relative;overflow:hidden;aspect-ratio:16/10;background:#0d0d0d}
+    .card-preview img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+    .card:hover .card-preview img{transform:scale(1.04)}
+    .card-badge{position:absolute;top:.75rem;left:.75rem;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;pointer-events:none}
+    .badge-fashion{background:rgba(220,38,127,.15);color:#f472b6;border:1px solid rgba(220,38,127,.3)}
+    .badge-new{background:rgba(99,102,241,.15);color:#818cf8;border:1px solid rgba(99,102,241,.3)}
+    .badge-dark{background:rgba(234,179,8,.1);color:#fbbf24;border:1px solid rgba(234,179,8,.2)}
+    .card-body{padding:1.25rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+    .card-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+    .card-id{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:#555;font-weight:600}
+    .card-theme{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#666;background:#181818;padding:.2rem .55rem;border-radius:4px}
+    .card-name{font-size:.98rem;font-weight:700;color:#f1f1f1;letter-spacing:.01em;line-height:1.35}
+    .card-brand{font-size:.78rem;color:#888;font-weight:500}
+    .card-pages{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.2rem}
+    .page-chip{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#555;background:#161616;border:1px solid #252525;padding:.18rem .45rem;border-radius:4px}
+    .card-footer{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto;padding-top:.9rem;border-top:1px solid #1a1a1a}
+    .btn-preview,.btn-demo{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem .9rem;border-radius:10px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;transition:.2s;text-align:center}
+    .btn-preview{background:#1a1a1a;color:#ccc;border:1px solid #282828}
+    .btn-preview:hover{background:#252525;color:#fff;border-color:#3a3a3a}
+    .btn-demo{background:#fff;color:#111}
+    .btn-demo:hover{background:#eee}
+    .section-title{text-align:center;padding:3rem 2rem 1.5rem;color:#888;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border-top:1px solid #141414;margin-top:1rem}
+    .section-title span{display:block;font-size:1.5rem;font-weight:700;color:#fff;letter-spacing:-.01em;text-transform:none;margin-top:.4rem}
+    .footer{text-align:center;padding:3rem 2rem;border-top:1px solid #141414;color:#555;font-size:.78rem;letter-spacing:.08em}
+    .hidden{display:none!important}
+    @media(max-width:640px){.grid{grid-template-columns:1fr;padding:0 1rem 3rem}.card-footer{grid-template-columns:1fr}.topbar{flex-direction:column;gap:.5rem;text-align:center}}
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <span class="topbar-brand">HTML · CSS · Vanilla JS</span>
+  <span class="topbar-title">eCommerce Template Gallery</span>
+  <span class="topbar-badge" id="visible-count"> Templates</span>
+</div>
+
+<div class="hero">
+  <h1> <strong>eCommerce</strong><br>HTML Templates</h1>
+  <p>Pure HTML5, CSS3, and Vanilla JavaScript. No frameworks required. 9 pages per template — ready to customise and deploy for any industry.</p>
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Search templates…" oninput="filterTemplates()">
+    <button onclick="filterTemplates()">Search</button>
+  </div>
+ 
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="setFilter('all', this)">All </button>
+  <button class="filter-btn" onclick="setFilter('fashion', this)">Fashion (2)</button>
+  <button class="filter-btn" onclick="setFilter('ecommerce', this)">eCommerce (19)</button>
+  <button class="filter-btn" onclick="setFilter('dark', this)">Dark Themes</button>
+  <button class="filter-btn" onclick="setFilter('light', this)">Light Themes</button>
+</div>
+
+<p class="count-bar" id="count-bar">Showing all  templates</p>
+
+<!-- === NEW ECOMMERCE CATEGORIES (e01–e19) === -->
+<div class="section-title">New Categories<span> eCommerce Templates</span></div>
+<div class="grid" id="ecommerce-grid">
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="electronics techvolt tech blue">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=640&h=400&fit=crop&q=80" alt="Electronics" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e01</span><span class="card-theme" style="color:#0057d9">Tech Blue</span></div>
+      <div class="card-name">Electronics Store</div>
+      <div class="card-brand">TechVolt · Smartphones, Laptops, Audio</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e01/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e01/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="grocery freshmart fresh green food">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=640&h=400&fit=crop&q=80" alt="Grocery" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e02</span><span class="card-theme" style="color:#2d7a4f">Fresh Green</span></div>
+      <div class="card-name">Grocery Store</div>
+      <div class="card-brand">FreshMart · Organic, Produce, Bakery</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e02/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e02/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="furniture nordicliving scandinavian beige">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=640&h=400&fit=crop&q=80" alt="Furniture" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e03</span><span class="card-theme" style="color:#6b4c2a">Modern Beige</span></div>
+      <div class="card-name">Furniture Store</div>
+      <div class="card-brand">NordicLiving · Sofas, Tables, Lighting</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e03/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e03/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="beauty cosmetics luminebeauty rose pink">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=640&h=400&fit=crop&q=80" alt="Beauty" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e04</span><span class="card-theme" style="color:#c0566e">Rose Premium</span></div>
+      <div class="card-name">Beauty & Cosmetics</div>
+      <div class="card-brand">LumineBeauty · Skincare, Makeup, Fragrance</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e04/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e04/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="pharmacy healthfirst medical teal">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=640&h=400&fit=crop&q=80" alt="Pharmacy" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e05</span><span class="card-theme" style="color:#00796b">Medical Teal</span></div>
+      <div class="card-name">Pharmacy</div>
+      <div class="card-brand">HealthFirst · Vitamins, Medical Devices</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e05/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e05/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="sports fitness prosport orange bold">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=640&h=400&fit=crop&q=80" alt="Sports" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e06</span><span class="card-theme" style="color:#d84315">Energy Orange</span></div>
+      <div class="card-name">Sports & Fitness</div>
+      <div class="card-brand">ProSport · Equipment, Apparel, Supplements</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e06/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e06/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="books stationery pageturn brown warm">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=640&h=400&fit=crop&q=80" alt="Books" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e07</span><span class="card-theme" style="color:#5d4037">Academic Warm</span></div>
+      <div class="card-name">Books & Stationery</div>
+      <div class="card-brand">PageTurn · Fiction, Non-Fiction, Notebooks</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e07/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e07/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="pet store pawperfect orange playful">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=640&h=400&fit=crop&q=80" alt="Pet Store" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e08</span><span class="card-theme" style="color:#e65100">Warm Orange</span></div>
+      <div class="card-name">Pet Store</div>
+      <div class="card-brand">PawPerfect · Dogs, Cats, Birds, Fish</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e08/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e08/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="dark" data-name="automotive autozone dark orange performance">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=640&h=400&fit=crop&q=80" alt="Automotive" loading="lazy">
+      <span class="card-badge badge-dark">Dark</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e09</span><span class="card-theme" style="color:#ff6f00">Dark Automotive</span></div>
+      <div class="card-name">Automotive Parts</div>
+      <div class="card-brand">AutoZone Pro · Engine, Brakes, Suspension</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e09/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e09/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="dark" data-name="jewelry goldaura dark gold luxury">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=640&h=400&fit=crop&q=80" alt="Jewelry" loading="lazy">
+      <span class="card-badge badge-dark">Dark</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e10</span><span class="card-theme" style="color:#b5952a">Dark Gold Luxury</span></div>
+      <div class="card-name">Jewelry Store</div>
+      <div class="card-brand">GoldAura · Rings, Necklaces, Diamonds</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e10/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e10/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="home decor casabella terracotta warm">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1615529328331-f8917597711f?w=640&h=400&fit=crop&q=80" alt="Home Decor" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e11</span><span class="card-theme" style="color:#7b5e3a">Warm Terracotta</span></div>
+      <div class="card-name">Home Decor</div>
+      <div class="card-brand">CasaBella · Cushions, Rugs, Candles</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e11/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e11/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="toy store playworld magenta fun kids">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=640&h=400&fit=crop&q=80" alt="Toys" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e12</span><span class="card-theme" style="color:#e91e8c">Playful Magenta</span></div>
+      <div class="card-name">Toy Store</div>
+      <div class="card-brand">PlayWorld · LEGO, Board Games, Outdoor</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e12/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e12/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="baby products tinysteps rose soft gentle">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=640&h=400&fit=crop&q=80" alt="Baby" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e13</span><span class="card-theme" style="color:#c9687a">Soft Rose Baby</span></div>
+      <div class="card-name">Baby Products</div>
+      <div class="card-brand">TinySteps · Feeding, Sleeping, Clothing</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e13/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e13/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="dark" data-name="digital products pixelvault dark purple creative">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=640&h=400&fit=crop&q=80" alt="Digital" loading="lazy">
+      <span class="card-badge badge-dark">Dark</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e14</span><span class="card-theme" style="color:#7c3aed">Dark Purple Digital</span></div>
+      <div class="card-name">Digital Products</div>
+      <div class="card-brand">PixelVault · Templates, Presets, Courses</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e14/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e14/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="organic store greenroots forest eco natural">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=640&h=400&fit=crop&q=80" alt="Organic" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e15</span><span class="card-theme" style="color:#3d6b4f">Forest Organic</span></div>
+      <div class="card-name">Organic Store</div>
+      <div class="card-brand">GreenRoots · Superfoods, Herbs, Eco Home</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e15/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e15/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="footwear solemate minimal clean dark">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=640&h=400&fit=crop&q=80" alt="Footwear" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e16</span><span class="card-theme" style="color:#1a1a1a">Clean Minimal Dark</span></div>
+      <div class="card-name">Footwear Store</div>
+      <div class="card-brand">SoleMate · Sneakers, Boots, Sandals</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e16/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e16/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="dark" data-name="watches chronoelite dark gold luxury swiss">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=640&h=400&fit=crop&q=80" alt="Watches" loading="lazy">
+      <span class="card-badge badge-dark">Dark</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e17</span><span class="card-theme" style="color:#c9a030">Dark Luxury Gold</span></div>
+      <div class="card-name">Watches Store</div>
+      <div class="card-brand">ChronoElite · Luxury, Dive, Pilot, GMT</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e17/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e17/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="dark" data-name="mobile accessories techgear dark orange tech">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=640&h=400&fit=crop&q=80" alt="Mobile" loading="lazy">
+      <span class="card-badge badge-dark">Dark</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e18</span><span class="card-theme" style="color:#f57c00">Dark Orange Tech</span></div>
+      <div class="card-name">Mobile Accessories</div>
+      <div class="card-brand">TechGear · Cases, Chargers, Power Banks</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e18/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e18/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="ecommerce" data-theme="light" data-name="computer store bytehub blue tech corporate">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=640&h=400&fit=crop&q=80" alt="Computer" loading="lazy">
+      <span class="card-badge badge-new">New</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">e19</span><span class="card-theme" style="color:#1565c0">Corporate Blue</span></div>
+      <div class="card-name">Computer Store</div>
+      <div class="card-brand">ByteHub · CPUs, GPUs, SSDs, Monitors</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="e19/index.html" class="btn-preview">↗ Preview</a>
+        <a href="e19/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- === FASHION TEMPLATES -->
+<div class="section-title">Original Collection<span>2 Fashion Templates</span></div>
+<div class="grid" id="fashion-grid">
+
+  <div class="card" data-group="fashion" data-theme="light" data-name="luxe noir fashion dark editorial">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=640&h=400&fit=crop&q=80" alt="Template 01" loading="lazy">
+      <span class="card-badge badge-fashion">Fashion</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">t01</span><span class="card-theme">Dark Editorial</span></div>
+      <div class="card-name">Rehni — Women's Fashion</div>
+      <div class="card-brand">Rehni · Dark luxury editorial</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="Fashion-label-store/label-store/index.html/index.html" class="btn-preview">↗ Preview</a>
+        <a href="Fashion-label-store/label-store/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-group="fashion" data-theme="light" data-name="strada menswear fashion clean">
+    <div class="card-preview">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=640&h=400&fit=crop&q=80" alt="Template 02" loading="lazy">
+      <span class="card-badge badge-fashion">Fashion</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="card-id">t02</span><span class="card-theme">Clean White</span></div>
+      <div class="card-name">Strada — Men's Fashion</div>
+      <div class="card-brand">Strada · Clean white urban</div>
+      <div class="card-pages"><span class="page-chip">Home</span><span class="page-chip">Shop</span><span class="page-chip">Product</span><span class="page-chip">Cart</span><span class="page-chip">Checkout</span><span class="page-chip">Login</span><span class="page-chip">Signup</span><span class="page-chip">Wishlist</span><span class="page-chip">Orders</span></div>
+      <div class="card-footer">
+        <a href="Fashion-Ecommerce/index.html" class="btn-preview">↗ Preview</a>
+        <a href="Fashion-Ecommerce/shop.html" class="btn-demo">Shop →</a>
+      </div>
+    </div>
+  </div>
+
+
+
+ 
+
+</div>
+
+<div class="footer">
+  <p style="color:#444;margin-bottom:.5rem">eCommerce Template Gallery ·  Pure HTML5/CSS3/Vanilla JS Templates · 9 Pages Each</p>
+  <p>Fashion (2) · Electronics · Grocery · Furniture · Beauty · Pharmacy · Sports · Books · Pet · Automotive · Jewelry · Home Decor · Toys · Baby · Digital · Organic · Footwear · Watches · Mobile · Computer</p>
+</div>
+
+<script>
+var currentFilter = 'all';
+var searchQuery = '';
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  filterTemplates();
+}
+
+function filterTemplates() {
+  searchQuery = (document.getElementById('search-input').value || '').toLowerCase();
+  var cards = document.querySelectorAll('.card');
+  var visible = 0;
+  cards.forEach(function(card) {
+    var group = card.dataset.group;
+    var theme = card.dataset.theme;
+    var name = (card.dataset.name || '').toLowerCase();
+    var cardText = (card.textContent || '').toLowerCase();
+    var matchFilter = currentFilter === 'all'
+      || currentFilter === group
+      || (currentFilter === 'dark' && theme === 'dark')
+      || (currentFilter === 'light' && theme === 'light');
+    var matchSearch = !searchQuery || cardText.includes(searchQuery) || name.includes(searchQuery);
+    if (matchFilter && matchSearch) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  document.getElementById('visible-count').textContent = visible + ' Template' + (visible !== 1 ? 's' : '');
+  document.getElementById('count-bar').textContent = 'Showing ' + visible + ' of  templates';
+  // Hide section titles if no cards in that group visible
+  var eCom = document.querySelectorAll('#ecommerce-grid .card:not(.hidden)').length;
+  var fash = document.querySelectorAll('#fashion-grid .card:not(.hidden)').length;
+  document.getElementById('ecommerce-grid').previousElementSibling.style.display = eCom > 0 ? '' : 'none';
+  document.getElementById('fashion-grid').previousElementSibling.style.display = fash > 0 ? '' : 'none';
+}
+</script>
+</body>
+</html>

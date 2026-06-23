@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="announce-bar"></div><nav id="navbar"></nav>
+<main>
+  <header class="page-header"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><a href="cart.html">Cart</a><span class="sep">›</span><span>Checkout</span></nav><h1>Checkout</h1></div></header>
+  <section class="section-sm"><div class="container">
+    <div id="order-success" class="order-placed hidden">
+      <div class="success-icon">OK</div>
+      <h2>Order Placed!</h2>
+      <p>Your order <strong id="order-id-display"></strong> has been confirmed.</p>
+      <p style="margin-top:.25rem">Confirmation sent to <strong id="order-email-display"></strong></p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem">
+        <a href="orders.html" class="btn btn-primary btn-lg">View My Orders</a>
+        <a href="index.html" class="btn btn-ghost btn-lg">Continue Shopping</a>
+      </div>
+    </div>
+    <div id="auth-required" class="checkout-section hidden" style="max-width:720px;margin:0 auto 2rem;text-align:center">
+      <h5>Sign in required</h5>
+      <h2 style="margin-bottom:.5rem">Login or create an account to place your order</h2>
+      <p style="color:var(--color-muted);margin-bottom:1.5rem">Your cart is saved in this browser. Sign in first, then checkout will continue with your selected items.</p>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+        <a href="login.html?redirect=checkout.html" class="btn btn-primary btn-lg">Sign In</a>
+        <a href="signup.html?redirect=checkout.html" class="btn btn-ghost btn-lg">Create Account</a>
+        <a href="cart.html" class="btn btn-outline btn-lg">Back to Cart</a>
+      </div>
+    </div>
+    <div id="empty-checkout" class="empty-state hidden">
+      <div class="empty-icon">0</div><h3>Your cart is empty</h3>
+      <p>Add products to your cart before checkout.</p>
+      <a href="shop.html" class="btn btn-primary btn-lg">Shop Products</a>
+    </div>
+    <div id="checkout-main">
+      <div style="display:flex;align-items:flex-start;gap:.5rem;max-width:600px;margin:0 auto 2rem">
+        <div style="text-align:center;flex:1"><div class="step-dot active" id="dot-1">1</div><div class="step-label active" style="font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:.3rem;color:var(--color-primary)">Shipping</div></div>
+        <div class="step-line" id="line-1" style="flex:1;height:2px;background:var(--color-border);margin-top:16px"></div>
+        <div style="text-align:center;flex:1"><div class="step-dot" id="dot-2">2</div><div class="step-label" style="font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:.3rem;color:var(--color-muted)">Payment</div></div>
+        <div class="step-line" id="line-2" style="flex:1;height:2px;background:var(--color-border);margin-top:16px"></div>
+        <div style="text-align:center;flex:1"><div class="step-dot" id="dot-3">3</div><div class="step-label" style="font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:.3rem;color:var(--color-muted)">Review</div></div>
+      </div>
+      <div class="checkout-layout">
+        <div>
+          <!-- Step 1: Shipping -->
+          <div id="step-1" class="checkout-section">
+            <h5>Shipping Information</h5>
+            <form id="shipping-form" novalidate>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">First Name *</label><input class="form-control" name="fname" placeholder="Jane" required></div>
+                <div class="form-group"><label class="form-label">Last Name *</label><input class="form-control" name="lname" placeholder="Smith" required></div>
+              </div>
+              <div class="form-group"><label class="form-label">Email *</label><input class="form-control" name="email" type="email" placeholder="jane@example.com" required></div>
+              <div class="form-group"><label class="form-label">Phone</label><input class="form-control" name="phone" type="tel" placeholder="+1 (555) 000-0000"></div>
+              <div class="form-group"><label class="form-label">Street Address *</label><input class="form-control" name="address" placeholder="123 Main Street" required></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">City *</label><input class="form-control" name="city" placeholder="New York" required></div>
+                <div class="form-group"><label class="form-label">ZIP *</label><input class="form-control" name="zip" placeholder="10001" required></div>
+              </div>
+              <div class="form-group"><label class="form-label">Country</label><select class="form-control form-select" name="country"><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>Germany</option><option>France</option></select></div>
+              <div style="margin-top:1rem">
+                <div style="font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem">Shipping Method</div>
+                <label style="display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem;border:1.5px solid var(--color-border);border-radius:8px;cursor:pointer;margin-bottom:.5rem"><span style="display:flex;align-items:center;gap:.75rem"><input type="radio" name="shipping" value="standard" checked><span><div style="font-weight:600;font-size:.88rem">Standard (5-7 days)</div><div style="font-size:.75rem;color:var(--color-muted)">Free on qualifying orders</div></span></span><span id="std-price" style="font-weight:600;font-size:.88rem">Calculating...</span></label>
+                <label style="display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem;border:1.5px solid var(--color-border);border-radius:8px;cursor:pointer"><span style="display:flex;align-items:center;gap:.75rem"><input type="radio" name="shipping" value="express"><span><div style="font-weight:600;font-size:.88rem">Express (1-2 days)</div><div style="font-size:.75rem;color:var(--color-muted)">Priority dispatch available</div></span></span><span style="font-weight:600;font-size:.88rem" id="express-price">Express</span></label>
+              </div>
+              <button type="button" id="step1-next" class="btn btn-primary btn-block btn-lg" style="margin-top:1.5rem">Continue to Payment</button>
+            </form>
+          </div>
+          <!-- Step 2: Payment -->
+          <div id="step-2" class="checkout-section hidden">
+            <h5>Payment Method</h5>
+            <div class="payment-methods">
+              <label class="payment-opt selected"><input type="radio" name="payment" value="gateway" checked> Payment Gateway</label>
+              <label class="payment-opt"><input type="radio" name="payment" value="wallet"> Wallet</label>
+              <label class="payment-opt"><input type="radio" name="payment" value="upi"> UPI</label>
+            </div>
+            <div id="gateway-placeholder" style="border:1.5px dashed var(--color-border);border-radius:8px;padding:1.25rem;background:var(--color-bg-subtle);margin-top:1rem">
+              <h4 style="font-size:1rem;margin-bottom:.4rem">Payment gateway will load here</h4>
+              <p style="font-size:.88rem;color:var(--color-muted);margin:0">No card form is shown in this template. Connect Razorpay, Stripe, PayPal, UPI, or your selected gateway here during API integration.</p>
+            </div>
+            <div style="display:flex;gap:.75rem;margin-top:1rem">
+              <button id="step2-back" class="btn btn-ghost">Back</button>
+              <button id="step2-next" class="btn btn-primary" style="flex:1">Review Order</button>
+            </div>
+          </div>
+          <!-- Step 3: Review -->
+          <div id="step-3" class="checkout-section hidden">
+            <h5>Review Your Order</h5>
+            <div style="background:var(--color-bg-subtle);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:.88rem">
+              <div style="font-weight:600;margin-bottom:.4rem">Shipping to:</div>
+              <div id="confirm-address" style="color:var(--color-muted)"></div>
+            </div>
+            <div id="review-items" style="margin-bottom:1rem"></div>
+            <div id="review-summary"></div>
+            <p style="font-size:.75rem;color:var(--color-muted);margin:1rem 0">By placing your order you agree to our Terms of Service and Privacy Policy.</p>
+            <div style="display:flex;gap:.75rem">
+              <button id="step3-back" class="btn btn-ghost">Back</button>
+              <button id="place-order" class="btn btn-primary" style="flex:1">Place Order</button>
+            </div>
+          </div>
+        </div>
+        <!-- Sidebar -->
+        <div class="checkout-sidebar">
+          <h5 style="font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.25rem">Your Order</h5>
+          <div id="sidebar-items"></div>
+          <hr style="margin:1rem 0;border-color:var(--color-border)">
+          <div id="sidebar-summary"></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer id="footer"></footer><div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="../shared/js/ecommerce-inr.js"></script>
+<script>
+document.title = "Checkout - " + CFG.brand;
+initAnnounceBar(CFG.announce); initNavbar(CFG); initFooter(CFG);
+var shippingData = {}, expressShipping = false;
+var user = getCurrentUser();
+
+function guardCheckoutAccess() {
+  var cart = getCart();
+  var authGate = document.getElementById("auth-required");
+  var emptyGate = document.getElementById("empty-checkout");
+  var main = document.getElementById("checkout-main");
+  if (!cart.length) {
+    emptyGate.classList.remove("hidden");
+    authGate.classList.add("hidden");
+    main.classList.add("hidden");
+    return false;
+  }
+  if (!isLoggedIn()) {
+    authGate.classList.remove("hidden");
+    emptyGate.classList.add("hidden");
+    main.classList.add("hidden");
+    return false;
+  }
+  authGate.classList.add("hidden");
+  emptyGate.classList.add("hidden");
+  main.classList.remove("hidden");
+  return true;
+}
+
+if (user) { var f = document.getElementById("shipping-form"); var nm = user.name.split(" "); f.fname.value = nm[0]||""; f.lname.value = nm.slice(1).join(" ")||""; f.email.value = user.email||""; }
+
+function renderSidebar() {
+  var cart = getCart(), summ = getCartSummary(), ship = expressShipping ? EXPRESS_SHIPPING : summ.shipping;
+  document.getElementById("sidebar-items").innerHTML = cart.map(function(i){ return '<div class="checkout-item"><img src="'+i.image+'" alt="'+i.name+'" style="width:56px;height:72px;object-fit:cover;border-radius:5px;flex-shrink:0"><div style="flex:1"><div class="ci-name" style="font-size:.85rem;font-weight:500;color:var(--color-heading)">'+i.name+'</div><div class="ci-meta" style="font-size:.75rem;color:var(--color-muted)">'+[i.size&&'S:'+i.size, i.color&&'C:'+i.color].filter(Boolean).join(' - ')+' x '+i.qty+'</div></div><div style="font-size:.9rem;font-weight:700">'+formatPrice(i.price*i.qty)+'</div></div>'; }).join("") || '<p style="color:var(--color-muted);font-size:.85rem">Cart is empty</p>';
+  document.getElementById("sidebar-summary").innerHTML = '<div class="summary-row"><span>Subtotal</span><span>'+formatPrice(summ.subtotal)+'</span></div><div class="summary-row '+(ship===0?"free":"")+'"><span>Shipping</span><span>'+(ship===0?"Free":formatPrice(ship))+'</span></div><div class="summary-row"><span>Tax</span><span>'+formatPrice(summ.tax)+'</span></div><div class="summary-row total"><span>Total</span><span>'+formatPrice(summ.subtotal+ship+summ.tax)+'</span></div>';
+  document.getElementById("std-price").textContent = summ.shipping===0?"Free":formatPrice(summ.shipping);
+}
+renderSidebar();
+guardCheckoutAccess();
+document.querySelectorAll("input[name=shipping]").forEach(function(r){ r.addEventListener("change", function(){ expressShipping = r.value==="express"; renderSidebar(); }); });
+document.querySelectorAll(".payment-opt").forEach(function(opt){ opt.addEventListener("click", function(){ document.querySelectorAll(".payment-opt").forEach(function(o){ o.classList.remove("selected"); }); opt.classList.add("selected"); }); });
+
+function goTo(step) {
+  [1,2,3].forEach(function(s){
+    document.getElementById("step-"+s).classList.toggle("hidden", s!==step);
+    var dot = document.getElementById("dot-"+s);
+    dot.className = "step-dot" + (s===step?" active":s<step?" done":"");
+    dot.textContent = s<step?"OK":s;
+    var lbl = document.querySelectorAll(".step-label")[s-1];
+    if(lbl){ lbl.style.color = s===step?"var(--color-primary)":"var(--color-muted)"; }
+    if(s<=2){ var line=document.getElementById("line-"+s); if(line) line.style.background=s<step?"#1a5e2a":"var(--color-border)"; }
+  });
+}
+function validateForm(form) {
+  var ok=true;
+  form.querySelectorAll("[required]").forEach(function(inp){
+    var v = inp.value.trim();
+    var valid = v.length>0 && (inp.type!=="email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    inp.classList.toggle("invalid",!valid); if(!valid) ok=false;
+  }); return ok;
+}
+document.getElementById("step1-next").addEventListener("click", function(){
+  if(!guardCheckoutAccess()){ showToast("Please sign in before checkout","error"); return; }
+  if(!validateForm(document.getElementById("shipping-form"))){ showToast("Please fill all required fields","error"); return; }
+  var f = document.getElementById("shipping-form");
+  shippingData = { name: f.fname.value+" "+f.lname.value, email: f.email.value, address: f.address.value+", "+f.city.value+" "+f.zip.value+", "+f.country.value };
+  goTo(2); window.scrollTo(0,0);
+});
+document.getElementById("step2-back").addEventListener("click", function(){ goTo(1); window.scrollTo(0,0); });
+document.getElementById("step2-next").addEventListener("click", function(){
+  if(!guardCheckoutAccess()){ showToast("Please sign in before checkout","error"); return; }
+  var summ=getCartSummary(), ship=expressShipping?EXPRESS_SHIPPING:summ.shipping;
+  document.getElementById("confirm-address").textContent = shippingData.name + " - " + shippingData.address;
+  document.getElementById("review-items").innerHTML = getCart().map(function(i){ return '<div class="checkout-item"><img src="'+i.image+'" alt="'+i.name+'" style="width:56px;height:72px;object-fit:cover;border-radius:5px"><div style="flex:1"><div style="font-size:.85rem;font-weight:500">'+i.name+'</div><div style="font-size:.75rem;color:var(--color-muted)">x '+i.qty+'</div></div><div style="font-weight:700;font-size:.9rem">'+formatPrice(i.price*i.qty)+'</div></div>'; }).join("");
+  document.getElementById("review-summary").innerHTML = '<div class="summary-row"><span>Subtotal</span><span>'+formatPrice(summ.subtotal)+'</span></div><div class="summary-row"><span>Shipping</span><span>'+(ship===0?"Free":formatPrice(ship))+'</span></div><div class="summary-row"><span>Tax</span><span>'+formatPrice(summ.tax)+'</span></div><div class="summary-row total"><span>Total</span><span>'+formatPrice(summ.subtotal+ship+summ.tax)+'</span></div>';
+  goTo(3); window.scrollTo(0,0);
+});
+document.getElementById("step3-back").addEventListener("click", function(){ goTo(2); window.scrollTo(0,0); });
+document.getElementById("place-order").addEventListener("click", function(){
+  if(!guardCheckoutAccess()){ showToast("Please sign in before placing your order","error"); return; }
+  if(!shippingData.email || !shippingData.address){ showToast("Please complete shipping details first","error"); goTo(1); return; }
+  var btn=this; btn.textContent="Processing..."; btn.disabled=true;
+  setTimeout(function(){
+    var oid="#"+Math.random().toString(36).slice(2,8).toUpperCase();
+    var orders=JSON.parse(localStorage.getItem("ec_orders")||"[]");
+    var summ=getCartSummary(), ship=expressShipping?EXPRESS_SHIPPING:summ.shipping;
+    orders.unshift({ id:oid, date:new Date().toLocaleDateString(), items:getCart(), status:"Processing", total:summ.subtotal+ship+summ.tax, address:shippingData.address, email:shippingData.email });
+    localStorage.setItem("ec_orders",JSON.stringify(orders));
+    clearCart();
+    document.getElementById("checkout-main").classList.add("hidden");
+    document.getElementById("order-success").classList.remove("hidden");
+    document.getElementById("order-id-display").textContent = oid;
+    document.getElementById("order-email-display").textContent = shippingData.email;
+  }, 2000);
+});
+</script>
+</body>
+</html>
+

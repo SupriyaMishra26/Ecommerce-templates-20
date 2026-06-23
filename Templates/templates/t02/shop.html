@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="announce-bar"></div>
+<nav id="navbar"></nav>
+<main>
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span>Shop</span></nav>
+      <h1 id="page-title">Shop</h1>
+      <p id="page-desc" class="text-muted"></p>
+    </div>
+  </header>
+  <section class="section-sm">
+    <div class="container">
+      <div id="active-filters" style="margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:0.4rem;min-height:28px"></div>
+      <div class="shop-layout">
+        <aside>
+          <div class="filter-panel">
+            <button id="filter-toggle" style="display:none;width:100%;padding:0.65rem;background:var(--color-primary);color:var(--color-on-primary,#fff);border:none;border-radius:6px;font-size:0.82rem;font-weight:600;cursor:pointer;margin-bottom:1rem">☰ Filters</button>
+            <div id="filter-body">
+              <div class="filter-group"><h6>Category</h6>
+                <label class="filter-option"><input type="radio" name="cat" value=""> All</label>
+                <label class="filter-option"><input type="radio" name="cat" value="women"> Women</label>
+                <label class="filter-option"><input type="radio" name="cat" value="men"> Men</label>
+                <label class="filter-option"><input type="radio" name="cat" value="accessories"> Accessories</label>
+                <label class="filter-option"><input type="radio" name="cat" value="footwear"> Footwear</label>
+              </div>
+              <div class="filter-group"><h6>Price Range</h6>
+                <div class="price-range">
+                  <input type="number" id="min-price" placeholder="$0" min="0">
+                  <span style="color:var(--color-muted);font-size:.8rem">–</span>
+                  <input type="number" id="max-price" placeholder="$500" min="0">
+                </div>
+                <button id="apply-price" style="margin-top:.6rem;padding:.4rem .9rem;font-size:.78rem;font-weight:600;background:var(--color-primary);color:var(--color-on-primary,#fff);border:none;border-radius:4px;cursor:pointer">Apply</button>
+              </div>
+              <div class="filter-group"><h6>Size</h6>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+                  <label class="filter-option" style="width:auto"><input type="checkbox" value="XS"> XS</label>
+                  <label class="filter-option" style="width:auto"><input type="checkbox" value="S"> S</label>
+                  <label class="filter-option" style="width:auto"><input type="checkbox" value="M"> M</label>
+                  <label class="filter-option" style="width:auto"><input type="checkbox" value="L"> L</label>
+                  <label class="filter-option" style="width:auto"><input type="checkbox" value="XL"> XL</label>
+                </div>
+              </div>
+              <div class="filter-group"><h6>Availability</h6>
+                <label class="filter-option"><input type="checkbox" id="filter-new"> New Arrivals</label>
+                <label class="filter-option"><input type="checkbox" id="filter-sale"> On Sale</label>
+              </div>
+              <button id="clear-filters" class="btn btn-ghost btn-sm btn-block">Clear All Filters</button>
+            </div>
+          </div>
+        </aside>
+        <div>
+          <div class="shop-toolbar">
+            <span class="shop-count" id="product-count">Loading…</span>
+            <div style="display:flex;align-items:center;gap:.75rem">
+              <div class="shop-sort">
+                <select id="sort-select">
+                  <option value="">Featured</option>
+                  <option value="price-asc">Price: Low → High</option>
+                  <option value="price-desc">Price: High → Low</option>
+                  <option value="rating">Top Rated</option>
+                  <option value="newest">New Arrivals</option>
+                </select>
+              </div>
+              <div class="view-btns">
+                <button id="grid-view" class="active" title="Grid">▦</button>
+                <button id="list-view" title="List">☰</button>
+              </div>
+            </div>
+          </div>
+          <div id="products-grid" class="grid grid-3"></div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/config.js"></script>
+<script>
+document.title = "Shop — " + CFG.brand;
+initAnnounceBar(CFG.announce);
+initNavbar(CFG);
+initFooter(CFG);
+
+var grid = document.getElementById("products-grid");
+var countEl = document.getElementById("product-count");
+var paginationEl = document.getElementById("pagination");
+var PAGE_SIZE = 12, currentPage = 1, allFiltered = [];
+
+var params = new URLSearchParams(location.search);
+if (params.get("category")) {
+  var r = document.querySelector('input[name=cat][value="' + params.get("category") + '"]');
+  if (r) r.checked = true;
+}
+if (params.get("badge") === "Sale") document.getElementById("filter-sale").checked = true;
+if (params.get("badge") === "New") document.getElementById("filter-new").checked = true;
+
+var CAT_TITLES = { women:"Women's Collection", men:"Men's Collection", accessories:"Accessories", footwear:"Footwear" };
+var CAT_DESCS = { women:"Effortless style for every occasion", men:"Modern essentials for the contemporary man", accessories:"The perfect finishing touch", footwear:"Step up your style game" };
+
+function updateHeader() {
+  var cat = (document.querySelector("input[name=cat]:checked") || {}).value || "";
+  document.getElementById("page-title").textContent = CAT_TITLES[cat] || "Shop";
+  document.getElementById("page-desc").textContent = CAT_DESCS[cat] || "Browse our full collection";
+}
+updateHeader();
+
+function getFilters() {
+  var cat = (document.querySelector("input[name=cat]:checked") || {}).value || "";
+  var minP = parseFloat(document.getElementById("min-price").value) || null;
+  var maxP = parseFloat(document.getElementById("max-price").value) || null;
+  var sizes = [].slice.call(document.querySelectorAll('.filter-option input[type=checkbox][value]')).filter(function(c){ return c.checked && c.value !== "on"; }).map(function(c){ return c.value; });
+  var badge = document.getElementById("filter-sale").checked ? "Sale" : (document.getElementById("filter-new").checked ? "New" : null);
+  var sort = document.getElementById("sort-select").value;
+  return { category:cat||undefined, minPrice:minP, maxPrice:maxP, sizes:sizes.length?sizes:undefined, badge:badge||undefined, sort:sort||undefined };
+}
+
+function renderPagination(total, page) {
+  var pages = Math.ceil(total / PAGE_SIZE);
+  if (pages <= 1) { paginationEl.innerHTML = ""; return; }
+  var html = '<button class="page-btn" ' + (page<=1?"disabled":"") + ' onclick="changePage(' + (page-1) + ')">‹</button>';
+  for (var i=1;i<=pages;i++) {
+    if (i===1||i===pages||Math.abs(i-page)<=1) html += '<button class="page-btn ' + (i===page?"active":"") + '" onclick="changePage('+i+')">'+i+'</button>';
+    else if (Math.abs(i-page)===2) html += '<span style="padding:0 .25rem;color:var(--color-muted)">…</span>';
+  }
+  html += '<button class="page-btn" ' + (page>=pages?"disabled":"") + ' onclick="changePage(' + (page+1) + ')">›</button>';
+  paginationEl.innerHTML = html;
+}
+
+function changePage(p) {
+  currentPage = p;
+  renderProductGrid(allFiltered.slice((p-1)*PAGE_SIZE, p*PAGE_SIZE), grid);
+  renderPagination(allFiltered.length, p);
+  window.scrollTo({ top: document.querySelector(".shop-toolbar").offsetTop - 100, behavior:"smooth" });
+}
+window.changePage = changePage;
+
+function applyFilters() {
+  var f = getFilters();
+  allFiltered = filterProducts(f);
+  currentPage = 1;
+  updateHeader();
+  countEl.textContent = allFiltered.length + " product" + (allFiltered.length!==1?"s":"");
+  renderProductGrid(allFiltered.slice(0, PAGE_SIZE), grid);
+  renderPagination(allFiltered.length, 1);
+  var chips = "";
+  if (f.category) chips += '<span class="filter-chip">' + f.category + ' <button onclick="clearCat()">×</button></span>';
+  if (f.badge) chips += '<span class="filter-chip">' + f.badge + ' <button onclick="clearBadge()">×</button></span>';
+  document.getElementById("active-filters").innerHTML = chips;
+}
+
+window.clearCat = function(){ document.querySelector("input[name=cat][value='']").checked=true; applyFilters(); };
+window.clearBadge = function(){ document.getElementById("filter-sale").checked=false; document.getElementById("filter-new").checked=false; applyFilters(); };
+
+document.querySelectorAll("input[name=cat]").forEach(function(r){ r.addEventListener("change", applyFilters); });
+document.getElementById("apply-price").addEventListener("click", applyFilters);
+document.querySelectorAll(".filter-option input[type=checkbox]").forEach(function(c){ c.addEventListener("change", applyFilters); });
+document.getElementById("sort-select").addEventListener("change", applyFilters);
+document.getElementById("clear-filters").addEventListener("click", function(){
+  document.querySelector("input[name=cat][value='']").checked=true;
+  document.getElementById("min-price").value="";
+  document.getElementById("max-price").value="";
+  document.querySelectorAll(".filter-option input[type=checkbox]").forEach(function(c){ c.checked=false; });
+  document.getElementById("sort-select").value="";
+  applyFilters();
+});
+document.getElementById("grid-view").addEventListener("click", function(){
+  grid.className="grid grid-3"; grid.style.display="";
+  this.classList.add("active"); document.getElementById("list-view").classList.remove("active");
+});
+document.getElementById("list-view").addEventListener("click", function(){
+  grid.className=""; grid.style.cssText="display:flex;flex-direction:column;gap:1rem";
+  this.classList.add("active"); document.getElementById("grid-view").classList.remove("active");
+  applyFilters();
+});
+function checkMobile(){
+  var t=document.getElementById("filter-toggle"), b=document.getElementById("filter-body");
+  if(window.innerWidth<=900){ t.style.display="block"; b.style.display="none"; t.onclick=function(){ var o=b.style.display==="block"; b.style.display=o?"none":"block"; t.textContent=o?"☰ Filters":"✕ Close"; }; }
+  else { t.style.display="none"; b.style.display="block"; }
+}
+checkMobile(); window.addEventListener("resize", checkMobile);
+applyFilters();
+</script>
+</body>
+</html>

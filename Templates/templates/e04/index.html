@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LumineBeauty - Beauty &amp; Cosmetics</title>
+  <meta name="description" content="Glow with Confidence">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="../shared/css/ecommerce-home.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="announce-bar"></div>
+<nav id="navbar"></nav>
+<main id="home-root"></main>
+<footer id="footer"></footer>
+<div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="js/config.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="../shared/js/ecommerce-inr.js"></script>
+<script src="../shared/js/ecommerce-home.js"></script>
+<script>
+var HOME_CONFIG = {
+  "categoryName": "Beauty & Cosmetics",
+  "freeShipping": 999,
+  "hero": {
+    "eyebrow": "Luxury Beauty",
+    "title": "Reveal Your Most Radiant Self",
+    "text": "Curated beauty essentials, luxury skincare, and premium cosmetics crafted with the finest botanicals.",
+    "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=900&h=700&fit=crop&q=80",
+    "alt": "Beauty & Cosmetics"
+  },
+  "promoTitle": "Fresh deals for Beauty & Cosmetics",
+  "promoText": "Explore featured picks, best sellers, new arrivals, and flash sale products in one polished storefront.",
+  "promoImage": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=900&h=700&fit=crop&q=80",
+  "brands": [
+    "LumineBeauty",
+    "Select",
+    "Prime",
+    "Daily",
+    "Pro",
+    "Plus"
+  ],
+  "testimonialNames": [
+    "Aarav Mehta",
+    "Riya Sharma",
+    "Kabir Rao"
+  ]
+};
+document.title = CFG.brand + " - " + HOME_CONFIG.categoryName;
+initAnnounceBar(CFG.announce);
+initNavbar(CFG);
+renderEcommerceHome(HOME_CONFIG);
+initFooter(CFG);
+</script>
+</body>
+</html>

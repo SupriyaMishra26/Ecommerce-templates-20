@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="announce-bar"></div><nav id="navbar"></nav>
+<main>
+  <header class="page-header"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span>Collections</span></nav><h1>Collections</h1><p class="text-muted">Shop by category — curated for every style.</p></div></header>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="margin-bottom:2rem">
+        <a href="shop.html?category=women" class="collection-card"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=700&h=875&fit=crop&q=80" alt="Women"><div class="collection-overlay"><div class="collection-title">Women</div><div class="collection-count">156 Products</div><span class="collection-link">Shop Now →</span></div></a>
+        <a href="shop.html?category=men" class="collection-card"><img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=700&h=875&fit=crop&q=80" alt="Men"><div class="collection-overlay"><div class="collection-title">Men</div><div class="collection-count">143 Products</div><span class="collection-link">Shop Now →</span></div></a>
+      </div>
+      <div class="grid grid-3">
+        <a href="shop.html?category=accessories" class="collection-card" style="aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1584917865442-a6609b1d25d3?w=600&h=450&fit=crop&q=80" alt="Accessories"><div class="collection-overlay"><div class="collection-title">Accessories</div><div class="collection-count">89 Products</div><span class="collection-link">Browse →</span></div></a>
+        <a href="shop.html?category=footwear" class="collection-card" style="aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=450&fit=crop&q=80" alt="Footwear"><div class="collection-overlay"><div class="collection-title">Footwear</div><div class="collection-count">74 Products</div><span class="collection-link">Browse →</span></div></a>
+        <a href="shop.html?badge=Sale" class="collection-card" style="aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=450&fit=crop&q=80" alt="Sale" style="opacity:.5"><div class="collection-overlay" style="background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.3) 60%)"><div class="collection-title">Sale</div><div class="collection-count">Up to 40% off</div><span class="collection-link">Shop Sale →</span></div></a>
+      </div>
+      <div style="margin-top:5rem"><div class="section-header"><div><div class="eyebrow">Curated Edits</div><h2>Shop the Edit</h2></div></div><div class="grid grid-4" id="featured-grid"></div></div>
+    </div>
+  </section>
+</main>
+<footer id="footer"></footer><div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/config.js"></script>
+<script>
+document.title = "Collections — " + CFG.brand;
+initAnnounceBar(CFG.announce); initNavbar(CFG); initFooter(CFG);
+renderProductGrid(getFeatured(8), document.getElementById("featured-grid"));
+</script>
+</body>
+</html>

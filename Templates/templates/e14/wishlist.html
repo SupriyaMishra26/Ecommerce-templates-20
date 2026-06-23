@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="announce-bar"></div><nav id="navbar"></nav>
+<main>
+  <header class="page-header"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Wishlist</span></nav><h1>My Wishlist</h1></div></header>
+  <section class="section-sm"><div class="container">
+    <div id="empty-wl" class="empty-state hidden">
+      <div class="empty-icon">0</div><h3>Your wishlist is empty</h3>
+      <p>Save items you love and shop at your own pace.</p>
+      <a href="shop.html" class="btn btn-primary btn-lg">Discover Products</a>
+    </div>
+    <div id="wl-main" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;gap:1rem;flex-wrap:wrap">
+        <span id="wl-count" style="color:var(--color-muted);font-size:.9rem"></span>
+        <button id="clear-wl" class="btn btn-ghost btn-sm" style="color:#dc3545">Remove All</button>
+      </div>
+      <div class="wishlist-grid" id="wl-grid"></div>
+    </div>
+  </div></section>
+</main>
+<footer id="footer"></footer><div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="../shared/js/ecommerce-inr.js"></script>
+<script>
+document.title = "Wishlist - " + CFG.brand;
+initAnnounceBar(CFG.announce); initNavbar(CFG); initFooter(CFG);
+
+function renderWishlist(){
+  var ids = getWishlist(), products = ids.map(function(id){ return getProductById(id); }).filter(Boolean);
+  var empty = document.getElementById("empty-wl"), main = document.getElementById("wl-main");
+  if(!products.length){
+    empty.classList.remove("hidden");
+    main.classList.add("hidden");
+    updateWishlistBadge();
+    return;
+  }
+  empty.classList.add("hidden");
+  main.classList.remove("hidden");
+  document.getElementById("wl-count").textContent = products.length + " saved item" + (products.length !== 1 ? "s" : "");
+  var grid = document.getElementById("wl-grid");
+  grid.innerHTML = "";
+  products.forEach(function(p){ grid.appendChild(createProductCard(p)); });
+  updateWishlistBadge();
+}
+
+document.getElementById("clear-wl").addEventListener("click", function(){
+  if(confirm("Remove all items from your wishlist?")){
+    saveWishlist([]);
+    showToast("Wishlist cleared","info");
+    renderWishlist();
+  }
+});
+window.addEventListener("wishlistUpdated", renderWishlist);
+renderWishlist();
+</script>
+</body>
+</html>

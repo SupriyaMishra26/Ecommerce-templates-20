@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="announce-bar"></div>
+<nav id="navbar"></nav>
+<main>
+  <div id="product-error" class="empty-state section hidden">
+    <div class="empty-icon">!</div>
+    <h3>Product Not Found</h3>
+    <p>This product is not available in the demo catalogue.</p>
+    <a href="shop.html" class="btn btn-primary">Back to Shop</a>
+  </div>
+
+  <div id="product-main" class="hidden">
+    <header class="page-header">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a><span class="sep">/</span>
+          <a href="shop.html">Shop</a><span class="sep">/</span>
+          <a id="bread-cat" href="shop.html">Category</a><span class="sep">/</span>
+          <span id="bread-name">Product</span>
+        </nav>
+      </div>
+    </header>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="product-layout">
+          <div class="product-gallery">
+            <div class="gallery-stage">
+              <img id="main-img" class="main-img" src="" alt="">
+              <div id="zoom-panel" class="zoom-panel"></div>
+            </div>
+            <div class="gallery-note"><span>Product Gallery</span><span>Hover image to zoom</span></div>
+            <div class="thumb-row" id="thumb-row"></div>
+          </div>
+
+          <div class="product-detail">
+            <span id="badge-el" class="product-badge" style="display:none;position:static;margin-bottom:.75rem"></span>
+            <h1 id="prod-name"></h1>
+            <div class="rating-row">
+              <span id="prod-stars"></span>
+              <span id="prod-rating" class="text-muted text-sm"></span>
+              <a href="#reviews" class="text-sm" style="color:var(--color-muted)">Reviews</a>
+            </div>
+            <div class="price-big" id="prod-price" style="margin:1rem 0"></div>
+            <div id="stock-status" class="stock-status in"><span id="stock-copy">In stock</span></div>
+            <p id="prod-desc" class="text-muted" style="margin-bottom:1.5rem"></p>
+
+            <div style="margin-bottom:1.25rem">
+              <div class="variant-label">Color: <span id="selected-color"></span></div>
+              <div class="color-swatches" id="color-swatches"></div>
+            </div>
+            <div style="margin-bottom:1.25rem">
+              <div class="variant-label">Size: <span id="selected-size"></span></div>
+              <div class="size-grid" id="size-grid"></div>
+            </div>
+
+            <div class="qty-row" aria-label="Quantity selector">
+              <button class="qty-btn" id="qty-dec" type="button">-</button>
+              <input class="qty-val" id="qty-val" type="number" value="1" min="1" max="10" readonly>
+              <button class="qty-btn" id="qty-inc" type="button">+</button>
+            </div>
+
+            <div style="display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap">
+              <button id="atc-btn" class="btn btn-primary btn-lg" style="flex:1">Add to Cart</button>
+              <button id="wl-btn" class="btn btn-ghost btn-lg" aria-label="Add to wishlist">&hearts;</button>
+            </div>
+            <button id="buy-now" class="btn btn-outline btn-block btn-lg" style="margin-bottom:1.25rem">Buy Now</button>
+
+            <div class="trust-strip">
+              <span>Free shipping over order minimum</span>
+              <span>30-day returns</span>
+              <span>Secure checkout</span>
+            </div>
+
+            <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--color-border)">
+              <h6 style="margin-bottom:.6rem">Product Variants</h6>
+              <ul id="prod-features" style="list-style:disc;padding-left:1.25rem;color:var(--color-muted);font-size:.88rem;line-height:1.8"></ul>
+            </div>
+
+            <div class="share-row" aria-label="Share product">
+              <span class="text-sm text-muted">Share</span>
+              <button type="button" data-share="native" title="Share">SH</button>
+              <button type="button" data-share="copy" title="Copy link">#</button>
+            </div>
+
+            <div class="product-tabs" id="reviews">
+              <div class="tab-nav">
+                <button class="tab-btn active" data-tab="desc" type="button">Description</button>
+                <button class="tab-btn" data-tab="specs" type="button">Specifications</button>
+                <button class="tab-btn" data-tab="care" type="button">Care</button>
+                <button class="tab-btn" data-tab="rev" type="button">Reviews</button>
+              </div>
+              <div class="tab-content active" data-tab="desc"><p id="tab-desc"></p></div>
+              <div class="tab-content" data-tab="specs"><div class="spec-list" id="spec-list"></div></div>
+              <div class="tab-content" data-tab="care"><p id="care-copy"></p></div>
+              <div class="tab-content" data-tab="rev" id="reviews-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:5rem">
+          <div class="section-header">
+            <div><div class="eyebrow">You may also like</div><h2>Related Products</h2></div>
+            <a href="shop.html" class="btn btn-ghost">View All</a>
+          </div>
+          <div class="grid grid-4" id="related-grid"></div>
+        </div>
+
+        <div id="recent-section" class="hidden" style="margin-top:4rem">
+          <div class="section-header">
+            <div><div class="eyebrow">Your browsing</div><h2>Recently Viewed</h2></div>
+          </div>
+          <div class="grid grid-4" id="recent-grid"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer id="footer"></footer>
+<div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="../shared/js/ecommerce-inr.js"></script>
+<script src="../shared/js/product-page.js"></script>
+<script>initProductPage(CFG);</script>
+</body>
+</html>

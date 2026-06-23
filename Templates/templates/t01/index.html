@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LumineStore</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .hero-split{display:grid;grid-template-columns:1fr 1fr;min-height:88vh}
+    .hero-text-side{background:#0a0a0a;display:flex;align-items:center;padding:4rem 5rem}
+    .hero-img-side{position:relative;overflow:hidden}
+    .hero-img-side img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-text-side .eyebrow{color:#777;letter-spacing:.2em;font-size:.7rem;text-transform:uppercase;font-family:var(--font-sans);margin-bottom:1.5rem}
+    .hero-text-side h1{font-size:clamp(3rem,6vw,5.5rem);color:#fff;line-height:1.05;margin-bottom:2rem;font-weight:var(--fw-display)}
+    .hero-text-side p{color:#999;font-size:1rem;max-width:320px;margin-bottom:3rem;line-height:1.7;font-family:var(--font-sans)}
+    .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+    .edit-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#e8e8e8;margin-top:4px}
+    .edit-card{background:#fff;padding:2.5rem 2rem;text-align:center}
+    .edit-card-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#888;margin-bottom:.6rem;font-family:var(--font-sans)}
+    .edit-card h3{font-size:1.5rem;margin-bottom:1.25rem;color:#0a0a0a}
+    @media(max-width:768px){.hero-split{grid-template-columns:1fr;min-height:auto}.hero-text-side{padding:3rem 1.5rem}.hero-img-side{height:50vw}.edit-cards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div id="announce-bar"></div>
+<nav id="navbar"></nav>
+<main>
+  <!-- HERO -->
+  <section class="hero-split">
+    <div class="hero-text-side">
+      <div>
+        <div class="eyebrow">New Season 2026</div>
+        <h1>The Art of Modern Style</h1>
+        <p>Curated collections for those who know that true elegance is always effortless.</p>
+        <div class="hero-ctas">
+          <a href="shop.html" class="btn btn-primary btn-lg">Shop Collection</a>
+          <a href="collections.html" class="btn btn-ghost btn-lg" style="color:#fff;border-color:#555">View All</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-img-side">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&h=1000&fit=crop&q=80" alt="New Collection">
+    </div>
+  </section>
+  <!-- EDIT CARDS -->
+  <div class="edit-cards">
+    <div class="edit-card"><div class="edit-card-label">Shop the Edit</div><h3>Women</h3><a href="shop.html?category=women" class="btn" style="border:1px solid #0a0a0a;border-radius:0;font-size:.78rem;letter-spacing:.1em;padding:.6rem 1.5rem">Explore →</a></div>
+    <div class="edit-card"><div class="edit-card-label">Shop the Edit</div><h3>Men</h3><a href="shop.html?category=men" class="btn" style="border:1px solid #0a0a0a;border-radius:0;font-size:.78rem;letter-spacing:.1em;padding:.6rem 1.5rem">Explore →</a></div>
+    <div class="edit-card"><div class="edit-card-label">Shop the Edit</div><h3>Accessories</h3><a href="shop.html?category=accessories" class="btn" style="border:1px solid #0a0a0a;border-radius:0;font-size:.78rem;letter-spacing:.1em;padding:.6rem 1.5rem">Explore →</a></div>
+  </div>
+  <!-- FEATURED -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><div><div class="eyebrow">Curated For You</div><h2>Featured Products</h2></div><a href="shop.html" class="btn btn-ghost">View All →</a></div>
+      <div class="grid grid-4" id="featured-grid"></div>
+    </div>
+  </section>
+  <!-- NEW IN -->
+  <section class="section" style="background:var(--color-bg-subtle);padding:4rem 0">
+    <div class="container">
+      <div class="section-header"><div><div class="eyebrow">Just Arrived</div><h2>New In</h2></div><a href="shop.html?badge=New" class="btn btn-ghost">See All →</a></div>
+      <div class="grid grid-4" id="new-grid"></div>
+    </div>
+  </section>
+  <!-- NEWSLETTER -->
+  <section style="background:#0a0a0a;padding:5rem 0;text-align:center">
+    <div class="container" style="max-width:550px">
+      <div class="eyebrow" style="color:#555;margin-bottom:1rem">Stay in the Loop</div>
+      <h2 style="color:#fff;margin-bottom:1rem">Sign Up for Early Access</h2>
+      <p style="color:#777;margin-bottom:2rem">Be first to know about new arrivals, exclusive sales, and editorial content.</p>
+      <form class="newsletter-form" onsubmit="this.innerHTML='<p style=color:#fff>Thank you for subscribing!</p>';return false">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/config.js"></script>
+<script>
+document.title = CFG.brand + " — " + CFG.tagline;
+initAnnounceBar(CFG.announce); initNavbar(CFG); initFooter(CFG);
+renderProductGrid(getFeatured(8), document.getElementById("featured-grid"));
+renderProductGrid(getNewArrivals(4), document.getElementById("new-grid"));
+</script>
+</body>
+</html>

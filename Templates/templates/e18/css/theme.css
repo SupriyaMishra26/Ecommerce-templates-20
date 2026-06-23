@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+:root {
+  --font-display: 'Space Grotesk', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --fw-display: 300;
+  --brand-tracking: 0.06em;
+  --color-primary: #f57c00;
+  --color-primary-h: #f57c00cc;
+  --color-on-primary: #fff;
+  --color-secondary: #f57c0022;
+  --color-accent: #f57c00;
+  --color-bg: #0d0d0d;
+  --color-bg-subtle: #111;
+  --color-text: #f0f0f0;
+  --color-heading: #fff;
+  --color-muted: #aaa;
+  --color-border: #2a2a2a;
+  --color-surface: #191919;
+  --color-nav-bg: rgba(15,15,15,.97);
+  --color-footer-bg: #050505;
+  --color-footer-text: #888;
+  --color-footer-heading: #fff;
+  --color-focus-ring: #f57c0033;
+  --radius-btn: 8px;
+  --radius-card: 8px;
+  --radius-md: 8px;
+  --radius-sm: 8px;
+  --radius-lg: 8px;
+}
+.navbar-brand { letter-spacing: var(--brand-tracking); }

@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.info-card{background:var(--color-surface,#fff);border:1px solid var(--color-border);border-radius:8px;padding:1.25rem}.info-card h3{font-size:1rem;margin-bottom:.5rem}.info-card p,.policy-copy p{color:var(--color-muted);font-size:.9rem;line-height:1.75}.hero-panel{background:var(--color-bg-subtle);border:1px solid var(--color-border);border-radius:8px;padding:2rem;margin-bottom:1.5rem}.mini-list{display:grid;gap:.75rem}.mini-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--color-border);padding:.75rem 0}.search-box{display:flex;gap:.75rem;max-width:680px}.search-box input{flex:1}.blog-card img,.cat-card img{width:100%;height:180px;object-fit:cover;border-radius:6px;margin-bottom:1rem}.cat-card{display:block;color:inherit}.auth-mini{max-width:480px;margin:0 auto;background:var(--color-surface,#fff);border:1px solid var(--color-border);border-radius:8px;padding:1.5rem}.dashboard-stat{font-size:1.8rem;font-weight:800;color:var(--color-heading)}
+  </style>
+</head>
+<body>
+<div id="announce-bar"></div><nav id="navbar"></nav>
+<main>
+  <header class="page-header"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span id="crumb-title">Page</span></nav><h1 id="page-title">Page</h1></div></header>
+  <section class="section-sm"><div class="container" id="page-root"></div></section>
+</main>
+<footer id="footer"></footer><div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="js/config.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="../shared/js/ecommerce-inr.js"></script>
+<script>
+var PAGE_TYPE = "blog-details";
+initAnnounceBar(CFG.announce); initNavbar(CFG); initFooter(CFG);
+var root = document.getElementById("page-root");
+function setTitle(t){ document.title = t + " - " + CFG.brand; document.getElementById("page-title").textContent=t; document.getElementById("crumb-title").textContent=t; }
+function card(title, text){ return '<div class="info-card"><h3>'+title+'</h3><p>'+text+'</p></div>'; }
+function policy(title){ setTitle(title); root.innerHTML='<div class="policy-copy hero-panel"><p>'+CFG.brand+' keeps this demo page ready for ecommerce templates. Replace this copy with your final legal wording before production launch.</p><p>Customers can review order handling, account usage, payments, returns, and support expectations here. The UI is intentionally complete for demo and client preview purposes.</p><p>Last updated: June 22, 2026.</p></div>'; }
+if(PAGE_TYPE==='categories'){
+  setTitle('Categories');
+  root.innerHTML='<div class="content-grid">'+CATEGORIES.map(function(c){return '<a class="info-card cat-card" href="shop.html?category='+c.id+'"><img src="'+c.image+'" alt="'+c.name+'"><h3>'+c.name+'</h3><p>'+c.count+' demo products and curated offers.</p></a>';}).join('')+'</div>';
+} else if(PAGE_TYPE==='search'){
+  setTitle('Search Results');
+  var q=new URLSearchParams(location.search).get('q')||'';
+  root.innerHTML='<div class="hero-panel"><form class="search-box" id="search-form"><input class="form-control" id="search-page-input" value="'+q.replace(/"/g,'&quot;')+'" placeholder="Search products, brands, categories"><button class="btn btn-primary">Search</button></form></div><div class="grid grid-4" id="search-grid"></div>';
+  document.getElementById('search-form').addEventListener('submit',function(e){e.preventDefault();location.href='search.html?q='+encodeURIComponent(document.getElementById('search-page-input').value.trim());});
+  renderProductGrid(q?searchProducts(q):PRODUCTS, document.getElementById('search-grid'));
+} else if(PAGE_TYPE==='dashboard'){
+  setTitle('User Dashboard'); var user=getCurrentUser(); var orders=JSON.parse(localStorage.getItem('ec_orders')||'[]');
+  root.innerHTML='<div class="hero-panel"><h2>'+(user?'Welcome, '+user.name:'Welcome to '+CFG.brand)+'</h2><p class="text-muted">Demo dashboard with localStorage account, cart, wishlist, and order history data.</p><div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem"><a class="btn btn-primary" href="orders.html">Order History</a><a class="btn btn-ghost" href="wishlist.html">Wishlist</a><a class="btn btn-ghost" href="cart.html">Cart</a></div></div><div class="content-grid">'+card('Cart Items','<span class="dashboard-stat">'+getCartCount()+'</span>')+card('Wishlist Items','<span class="dashboard-stat">'+getWishlistCount()+'</span>')+card('Orders','<span class="dashboard-stat">'+orders.length+'</span>')+'</div>';
+} else if(PAGE_TYPE==='about'){
+  setTitle('About Us'); root.innerHTML='<div class="hero-panel"><h2>'+CFG.brand+'</h2><p class="text-muted">'+(CFG.tagline||'A modern ecommerce storefront.')+'</p></div><div class="content-grid">'+card('Our Promise','Curated products, clear pricing, smooth checkout, and responsive support for every shopper.')+card('Design Language','This category has its own colors, imagery, product data, and storefront mood.')+card('Demo Ready','Cart, wishlist, checkout, dashboard, search, and order history use localStorage for realistic previews.')+'</div>';
+} else if(PAGE_TYPE==='contact'){
+  setTitle('Contact Us'); root.innerHTML='<div class="content-grid"><form class="info-card" onsubmit="showToast(\'Message sent successfully\',\'success\');this.reset();return false"><h3>Send a Message</h3><div class="form-group"><label class="form-label">Name</label><input class="form-control" required></div><div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" required></div><div class="form-group"><label class="form-label">Message</label><textarea class="form-control" rows="5" required></textarea></div><button class="btn btn-primary">Submit</button></form>'+card('Support','Email support@example.com, call +1 555 0100, or use live chat during store hours.')+card('Store Hours','Monday to Saturday, 9 AM to 7 PM. Emergency order help is available 24/7.')+'</div>';
+} else if(PAGE_TYPE==='faq'){
+  setTitle('FAQ'); root.innerHTML='<div class="mini-list">'+['How does checkout work? Demo checkout stores orders in localStorage.','Can I use wishlist? Yes, wishlist is stored locally per browser.','Are payments real? No, payment fields are UI-only for previews.','Is mobile supported? Yes, the shared navbar and grids are responsive.'].map(function(x){var p=x.split('? ');return '<div class="info-card"><h3>'+p[0]+'?</h3><p>'+(p[1]||'')+'</p></div>';}).join('')+'</div>';
+} else if(PAGE_TYPE==='blog'){
+  setTitle('Blog Listing'); root.innerHTML='<div class="content-grid">'+PRODUCTS.slice(0,3).map(function(p,i){return '<a class="info-card blog-card" href="blog-details.html?id='+p.id+'"><img src="'+p.images[0]+'" alt="'+p.name+'"><h3>'+['Buying Guide','Trend Report','Care Tips'][i]+'</h3><p>Insights featuring '+p.name+' and more from '+CFG.brand+'.</p></a>';}).join('')+'</div>';
+} else if(PAGE_TYPE==='blog-details'){
+  setTitle('Blog Details'); var p=PRODUCTS[0]; root.innerHTML='<article class="hero-panel"><h2>'+CFG.brand+' Buying Guide</h2><p class="text-muted">A polished blog detail layout for content marketing, product education, and SEO pages.</p><img src="'+p.images[0]+'" alt="'+p.name+'" style="width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:1rem 0"><p>Use this page to publish launch stories, product comparisons, care guides, and seasonal edits. Link featured products directly into the shop flow.</p><a class="btn btn-primary" href="shop.html">Shop Featured Products</a></article>';
+} else if(PAGE_TYPE==='privacy') policy('Privacy Policy');
+else if(PAGE_TYPE==='terms') policy('Terms & Conditions');
+else if(PAGE_TYPE==='refund') policy('Refund Policy');
+else if(PAGE_TYPE==='shipping') policy('Shipping Policy');
+else if(PAGE_TYPE==='notfound') { setTitle('404 Page'); root.innerHTML='<div class="empty-state"><div class="empty-icon">404</div><h3>Page not found</h3><p>The page you requested is not available.</p><a class="btn btn-primary" href="index.html">Go Home</a></div>'; }
+else if(PAGE_TYPE==='forgot') { setTitle('Forgot Password'); root.innerHTML='<form class="auth-mini" onsubmit="localStorage.setItem(\'ec_reset_email\',this.email.value);location.href=\'otp-verification.html\';return false"><h3>Forgot Password</h3><p class="text-muted">Enter your email to receive a demo OTP.</p><div class="form-group"><label class="form-label">Email</label><input class="form-control" name="email" type="email" required></div><button class="btn btn-primary btn-block">Send OTP</button></form>'; }
+else if(PAGE_TYPE==='otp') { setTitle('OTP Verification'); root.innerHTML='<form class="auth-mini" onsubmit="localStorage.setItem(\'ec_demo_otp\',this.otp.value);location.href=\'reset-password.html\';return false"><h3>Verify OTP</h3><p class="text-muted">Use any 6 digit code for this demo.</p><div class="form-group"><label class="form-label">OTP Code</label><input class="form-control" name="otp" maxlength="6" pattern="[0-9]{6}" required></div><button class="btn btn-primary btn-block">Verify</button></form>'; }
+else if(PAGE_TYPE==='reset') { setTitle('Reset Password'); root.innerHTML='<form class="auth-mini" onsubmit="showToast(\'Password reset successfully\',\'success\');setTimeout(function(){location.href=\'login.html\'},700);return false"><h3>Reset Password</h3><div class="form-group"><label class="form-label">New Password</label><input class="form-control" type="password" required></div><div class="form-group"><label class="form-label">Confirm Password</label><input class="form-control" type="password" required></div><button class="btn btn-primary btn-block">Reset Password</button></form>'; }
+else if(PAGE_TYPE==='order-success') { setTitle('Order Success'); root.innerHTML='<div class="order-placed"><div class="success-icon">✓</div><h2>Order Confirmed</h2><p>Your demo order was placed successfully.</p><a class="btn btn-primary" href="orders.html">View Order History</a></div>'; }
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap');
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Raleway', system-ui, sans-serif;
+  --fw-display: 400;
+  --brand-tracking: 0.2em;
+  --color-primary: #c9a84c;
+  --color-primary-h: #b8972e;
+  --color-on-primary: #0d0d0d;
+  --color-secondary: #1a1a1a;
+  --color-accent: #c9a84c;
+  --color-bg: #0d0d0d;
+  --color-bg-subtle: #181818;
+  --color-text: #ccc;
+  --color-heading: #f0e8d0;
+  --color-muted: #777;
+  --color-border: #2a2a2a;
+  --color-surface: #181818;
+  --color-nav-bg: rgba(13,13,13,.98);
+  --color-footer-bg: #080808;
+  --color-footer-text: #666;
+  --color-footer-heading: #c9a84c;
+  --radius-btn: 0px;
+  --radius-card: 2px;
+  --radius-md: 2px;
+  --radius-sm: 0px;
+  --radius-lg: 2px;
+}
+.navbar-brand { letter-spacing: .25em; font-family: var(--font-sans); font-size: .78rem; font-weight: 600; text-transform: uppercase; color: var(--color-primary); }
+.product-card { background: var(--color-surface); border: 1px solid var(--color-border); }
+.btn-primary { font-family: var(--font-sans); letter-spacing: .12em; font-size: .78rem; text-transform: uppercase; }

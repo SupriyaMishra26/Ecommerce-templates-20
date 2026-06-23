@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="announce-bar"></div>
+<nav id="navbar"></nav>
+<main>
+  <div id="product-error" class="empty-state section hidden">
+    <div class="empty-icon">❌</div><h3>Product Not Found</h3>
+    <p>This product doesn't exist.</p>
+    <a href="shop.html" class="btn btn-primary">Back to Shop</a>
+  </div>
+  <div id="product-main" class="hidden">
+    <header class="page-header">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="index.html">Home</a><span class="sep">›</span>
+          <a href="shop.html">Shop</a><span class="sep">›</span>
+          <a id="bread-cat" href="shop.html">Category</a><span class="sep">›</span>
+          <span id="bread-name">Product</span>
+        </nav>
+      </div>
+    </header>
+    <section class="section-sm">
+      <div class="container">
+        <div class="product-layout">
+          <div class="product-gallery">
+            <img id="main-img" class="main-img" src="" alt="">
+            <div class="thumb-row" id="thumb-row"></div>
+          </div>
+          <div class="product-detail">
+            <span id="badge-el" class="product-badge" style="display:none;position:static;margin-bottom:.75rem"></span>
+            <h1 id="prod-name"></h1>
+            <div class="rating-row">
+              <span id="prod-stars"></span>
+              <span id="prod-rating" class="text-muted text-sm"></span>
+              <a href="#reviews" class="text-sm" style="color:var(--color-muted)">Reviews</a>
+            </div>
+            <div class="price-big" id="prod-price" style="margin:1rem 0"></div>
+            <p id="prod-desc" class="text-muted" style="margin-bottom:1.5rem"></p>
+            <div style="margin-bottom:1.25rem">
+              <div style="font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem">Colour: <span id="selected-color" style="font-weight:400;text-transform:none"></span></div>
+              <div class="color-swatches" id="color-swatches"></div>
+            </div>
+            <div style="margin-bottom:1.25rem">
+              <div style="font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem">Size: <span id="selected-size" style="font-weight:400;text-transform:none"></span></div>
+              <div class="size-grid" id="size-grid"></div>
+            </div>
+            <div class="qty-row">
+              <button class="qty-btn" id="qty-dec">−</button>
+              <input class="qty-val" id="qty-val" type="number" value="1" min="1" max="10" readonly>
+              <button class="qty-btn" id="qty-inc">+</button>
+            </div>
+            <div style="display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap">
+              <button id="atc-btn" class="btn btn-primary btn-lg" style="flex:1">Add to Cart</button>
+              <button id="wl-btn" class="btn btn-ghost btn-lg">♡</button>
+            </div>
+            <button id="buy-now" class="btn btn-outline btn-block btn-lg" style="margin-bottom:1.5rem">Buy Now</button>
+            <div style="font-size:.78rem;color:var(--color-muted)">✓ Free shipping over $100 &nbsp;·&nbsp; ✓ Free 30-day returns &nbsp;·&nbsp; ✓ Secure checkout</div>
+            <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--color-border)">
+              <h6 style="margin-bottom:.6rem">Features</h6>
+              <ul id="prod-features" style="list-style:disc;padding-left:1.25rem;color:var(--color-muted);font-size:.88rem;line-height:1.8"></ul>
+            </div>
+            <div class="product-tabs" id="reviews">
+              <div class="tab-nav">
+                <button class="tab-btn active" data-tab="desc">Description</button>
+                <button class="tab-btn" data-tab="care">Care</button>
+                <button class="tab-btn" data-tab="rev">Reviews</button>
+              </div>
+              <div class="tab-content active" data-tab="desc"><p id="tab-desc"></p></div>
+              <div class="tab-content" data-tab="care"><p>Machine wash at 30°C. Do not tumble dry. Iron on low heat if needed. Store folded in a cool, dry place.</p></div>
+              <div class="tab-content" data-tab="rev" id="reviews-content"></div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:5rem">
+          <div class="section-header">
+            <div><div class="eyebrow">You may also like</div><h2>Related Products</h2></div>
+            <a href="shop.html" class="btn btn-ghost">View All →</a>
+          </div>
+          <div class="grid grid-4" id="related-grid"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer id="footer"></footer>
+<div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="js/config.js"></script>
+<script>
+document.title = "Product — " + CFG.brand;
+initAnnounceBar(CFG.announce); initNavbar(CFG); initFooter(CFG);
+
+var id = new URLSearchParams(location.search).get("id");
+var product = getProductById(id);
+
+if (!product) {
+  document.getElementById("product-error").classList.remove("hidden");
+} else {
+  document.title = product.name + " — " + CFG.brand;
+  document.getElementById("product-main").classList.remove("hidden");
+  var bc = document.getElementById("bread-cat");
+  bc.href = "shop.html?category=" + product.category;
+  bc.textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1);
+  document.getElementById("bread-name").textContent = product.name;
+  if (product.badge) {
+    var b = document.getElementById("badge-el");
+    b.textContent = product.badge;
+    b.className = "product-badge badge-" + product.badge.toLowerCase();
+    b.style.display = "inline-block";
+  }
+  var mainImg = document.getElementById("main-img");
+  mainImg.src = product.images[0]; mainImg.alt = product.name;
+  var thumbRow = document.getElementById("thumb-row");
+  product.images.forEach(function(src, i){
+    var img = document.createElement("img");
+    img.src = src; img.alt = product.name; img.loading = "lazy";
+    if (i===0) img.classList.add("active");
+    img.addEventListener("click", function(){ mainImg.src = src; thumbRow.querySelectorAll("img").forEach(function(t){ t.classList.remove("active"); }); img.classList.add("active"); });
+    thumbRow.appendChild(img);
+  });
+  document.getElementById("prod-name").textContent = product.name;
+  document.getElementById("prod-stars").innerHTML = renderStars(product.rating);
+  document.getElementById("prod-rating").textContent = product.rating + " (" + product.reviewCount + " reviews)";
+  document.getElementById("prod-desc").textContent = product.description;
+  document.getElementById("tab-desc").textContent = product.description;
+  var priceEl = document.getElementById("prod-price");
+  if (product.originalPrice) {
+    var pct = Math.round((1 - product.price / product.originalPrice) * 100);
+    priceEl.innerHTML = formatPrice(product.price) + ' <span style="font-size:1rem;font-weight:400;color:var(--color-muted);text-decoration:line-through">' + formatPrice(product.originalPrice) + '</span> <span style="font-size:.85rem;color:#e53e3e">−' + pct + '%</span>';
+  } else { priceEl.textContent = formatPrice(product.price); }
+  product.features.forEach(function(f){ var li = document.createElement("li"); li.textContent = f; document.getElementById("prod-features").appendChild(li); });
+
+  var COLOR_HEX = {"White":"#fff","Black":"#111","Navy":"#1e3a5f","Gray":"#999","Ivory":"#f9f3ef","Sage":"#8fae88","Dusty Rose":"#c9848a","Blue":"#4a7fd4","Pink":"#f9a8d4","Charcoal":"#4b5563","Camel":"#c19a6b","Tan":"#c4a882","Oatmeal":"#d4c5a9","Dark Brown":"#3d2b1f","Cognac":"#9b4a1f","Taupe":"#b5a28a","Nude":"#d4b5a0","Khaki":"#bab77a","Olive":"#7a8a4f","Forest":"#2d5a27","Red":"#e53e3e","Cobalt":"#1a52a8","Natural":"#f5ede0","Sky":"#7ec8e3","Rust":"#c84b1c","Terracotta":"#c4623a","Blush":"#f9c4d2","Champagne":"#f0d09a","Burgundy":"#6d1919","Stone":"#a8a090","Indigo":"#3730a3","Emerald":"#059669","Gold":"#c9a84c","Silver":"#9ca3af"};
+  var selectedColor = product.colors[0];
+  document.getElementById("selected-color").textContent = selectedColor;
+  var colorSwatches = document.getElementById("color-swatches");
+  product.colors.forEach(function(c){
+    var sw = document.createElement("div");
+    sw.className = "color-swatch" + (c===selectedColor?" active":"");
+    sw.style.background = COLOR_HEX[c] || "#ccc";
+    sw.title = c;
+    if (["White","Ivory","Off-White","Cream","Natural"].indexOf(c)>-1) sw.style.border = "2px solid #ddd";
+    sw.addEventListener("click", function(){
+      colorSwatches.querySelectorAll(".color-swatch").forEach(function(s){ s.classList.remove("active"); });
+      sw.classList.add("active"); selectedColor = c;
+      document.getElementById("selected-color").textContent = c;
+    });
+    colorSwatches.appendChild(sw);
+  });
+
+  var selectedSize = product.sizes[0];
+  document.getElementById("selected-size").textContent = selectedSize;
+  var sizeGrid = document.getElementById("size-grid");
+  product.sizes.forEach(function(s){
+    var btn = document.createElement("button");
+    btn.className = "size-btn" + (s===selectedSize?" active":"");
+    btn.textContent = s;
+    btn.addEventListener("click", function(){
+      sizeGrid.querySelectorAll(".size-btn").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active"); selectedSize = s;
+      document.getElementById("selected-size").textContent = s;
+    });
+    sizeGrid.appendChild(btn);
+  });
+
+  var qty = 1;
+  document.getElementById("qty-dec").addEventListener("click", function(){ if(qty>1){ qty--; document.getElementById("qty-val").value=qty; } });
+  document.getElementById("qty-inc").addEventListener("click", function(){ if(qty<10){ qty++; document.getElementById("qty-val").value=qty; } });
+  document.getElementById("atc-btn").addEventListener("click", function(){ addToCart(product, qty, selectedSize, selectedColor); showToast(product.name + " added to cart!", "success"); updateCartBadge(); });
+  var wlBtn = document.getElementById("wl-btn");
+  function updateWl(){ wlBtn.innerHTML = isInWishlist(product.id) ? "♥" : "♡"; wlBtn.style.color = isInWishlist(product.id) ? "#e53e3e" : ""; }
+  updateWl();
+  wlBtn.addEventListener("click", function(){ var now=toggleWishlist(product.id); showToast(now?"Added to wishlist":"Removed from wishlist", now?"success":"info"); updateWl(); updateWishlistBadge(); });
+  document.getElementById("buy-now").addEventListener("click", function(){ addToCart(product, qty, selectedSize, selectedColor); window.location.href = "https://example.com/checkout"; });
+
+  document.querySelectorAll(".tab-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".tab-btn").forEach(function(b){ b.classList.remove("active"); });
+      document.querySelectorAll(".tab-content").forEach(function(c){ c.classList.remove("active"); });
+      btn.classList.add("active");
+      document.querySelector(".tab-content[data-tab='" + btn.dataset.tab + "']").classList.add("active");
+    });
+  });
+
+  var reviews = [
+    { name:"Sarah M.", rating:5, date:"2 weeks ago", text:"Love this product! The quality is outstanding and it fits perfectly." },
+    { name:"James K.", rating:4, date:"1 month ago", text:"Great product, exactly as described. Fast shipping and well packaged." },
+    { name:"Emily R.", rating:5, date:"3 weeks ago", text:"The colour is beautiful in person and the quality exceeds expectations." },
+  ];
+  document.getElementById("reviews-content").innerHTML = reviews.map(function(r){ return '<div style="padding:1.25rem 0;border-bottom:1px solid var(--color-border)"><div style="display:flex;justify-content:space-between;margin-bottom:.4rem"><strong style="font-size:.9rem">'+r.name+'</strong><span style="font-size:.75rem;color:var(--color-muted)">'+r.date+'</span></div><div style="color:#f6c90e;font-size:.9rem;margin-bottom:.4rem">'+"★".repeat(r.rating)+'</div><p style="font-size:.88rem;color:var(--color-muted);margin:0">'+r.text+'</p></div>'; }).join("");
+
+  renderProductGrid(getRelated(product, 4), document.getElementById("related-grid"));
+}
+</script>
+</body>
+</html>

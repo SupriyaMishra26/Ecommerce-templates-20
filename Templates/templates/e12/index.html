@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayWorld - Toy Store</title>
+  <meta name="description" content="Where Every Day is an Adventure">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="../shared/css/pages.css">
+  <link rel="stylesheet" href="../shared/css/ecommerce-home.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="announce-bar"></div>
+<nav id="navbar"></nav>
+<main id="home-root"></main>
+<footer id="footer"></footer>
+<div id="toast-container"></div>
+<script src="../shared/js/products.js"></script>
+<script src="js/config.js"></script>
+<script src="../shared/js/cart.js"></script>
+<script src="../shared/js/wishlist.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="../shared/js/ecommerce-inr.js"></script>
+<script src="../shared/js/ecommerce-home.js"></script>
+<script>
+var HOME_CONFIG = {
+  "categoryName": "Toy Store",
+  "freeShipping": 999,
+  "hero": {
+    "eyebrow": "Play, Learn, Grow",
+    "title": "Toys That Spark Imagination",
+    "text": "From educational toys to outdoor adventures - chosen for children of all ages to learn, explore, and play.",
+    "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&h=700&fit=crop&q=80",
+    "alt": "Toy Store"
+  },
+  "promoTitle": "Fresh deals for Toy Store",
+  "promoText": "Explore featured picks, best sellers, new arrivals, and flash sale products in one polished storefront.",
+  "promoImage": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&h=700&fit=crop&q=80",
+  "brands": [
+    "PlayWorld",
+    "Select",
+    "Prime",
+    "Daily",
+    "Pro",
+    "Plus"
+  ],
+  "testimonialNames": [
+    "Aarav Mehta",
+    "Riya Sharma",
+    "Kabir Rao"
+  ]
+};
+document.title = CFG.brand + " - " + HOME_CONFIG.categoryName;
+initAnnounceBar(CFG.announce);
+initNavbar(CFG);
+renderEcommerceHome(HOME_CONFIG);
+initFooter(CFG);
+</script>
+</body>
+</html>

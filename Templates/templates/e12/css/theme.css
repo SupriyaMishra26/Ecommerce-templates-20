@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root {
+  --font-display: 'Nunito', Georgia, serif;
+  --font-sans: 'Nunito', system-ui, sans-serif;
+  --fw-display: 300;
+  --brand-tracking: 0.06em;
+  --color-primary: #e91e8c;
+  --color-primary-h: #e91e8ccc;
+  --color-on-primary: #fff;
+  --color-secondary: #e91e8c22;
+  --color-accent: #e91e8c;
+  --color-bg: #fffafc;
+  --color-bg-subtle: #f5f5f5;
+  --color-text: #1a1a1a;
+  --color-heading: #111;
+  --color-muted: #777;
+  --color-border: #e8e8e8;
+  --color-surface: #fff;
+  --color-nav-bg: rgba(255,255,255,.97);
+  --color-footer-bg: #1a1a1a;
+  --color-footer-text: #888;
+  --color-footer-heading: #fff;
+  --color-focus-ring: #e91e8c33;
+  --radius-btn: 18px;
+  --radius-card: 18px;
+  --radius-md: 18px;
+  --radius-sm: 18px;
+  --radius-lg: 18px;
+}
+.navbar-brand { letter-spacing: var(--brand-tracking); }
